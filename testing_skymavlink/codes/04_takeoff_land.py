@@ -63,12 +63,6 @@ with SkyMAVLink(ENDPOINT) as mav:
         #     reached = -mav.get_position()[2] if mav.get_position() else 0.0
         #     raise TimeoutError(f'takeoff altitude {ALT} m not reached (reached {reached:.2f} m)')
 
-        # ── disarm() é rejeitado em voo — só land()/rtl()/kill() funcionam ──
-        try:
-            mav.disarm(timeout=5)
-        except TimeoutError as err:
-            print('disarm em voo rejeitado, como esperado:', err)
-
         mav.sleep(5)
 
         # ── land(speed_ms <= 0): ValueError antes de tocar no FC ────────────
