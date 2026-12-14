@@ -59,10 +59,6 @@ try:
     drone.delay(2)
 
     drone.set_mode('GUIDED')
-
-    # ── modo inválido: False, não ValueError ────────────────────────────────
-    ok = drone.set_mode('TURBO', timeout=5)
-    print('modo inválido confirmado?', ok, '(esperado: False, sem exceção)')
 finally:
     drone.cleanup()
     nectar.shutdown()

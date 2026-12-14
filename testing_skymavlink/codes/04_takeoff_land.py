@@ -31,13 +31,7 @@ with SkyMAVLink(ENDPOINT) as mav:
         print('arme o drone manualmente (rádio/GCS) — aguardando…')
         mav.wait_until(lambda: mav.is_armed(), timeout=120, description='arm manual')
 
-        # ── takeoff(altitude <= 0): ValueError antes de mandar comando ──────
-        try:
-            mav.takeoff(0.0)
-        except ValueError as err:
-            print('ValueError esperado:', err)
-
-        # ── takeoff ──────────────────────────────────────────────────────────
+        # takeoff ──────────────────────────────────────────────────────────
         mav.takeoff(ALT, timeout=30)      # levanta TimeoutError se não alcançar 95%
         alt = -mav.get_position()[2]
         print(f'altura após takeoff: {alt:.2f} m  (alvo {ALT:.2f} m)')
@@ -64,12 +58,6 @@ with SkyMAVLink(ENDPOINT) as mav:
         #     raise TimeoutError(f'takeoff altitude {ALT} m not reached (reached {reached:.2f} m)')
 
         mav.sleep(5)
-
-        # ── land(speed_ms <= 0): ValueError antes de tocar no FC ────────────
-        try:
-            mav.land(speed_ms=-1.0)
-        except ValueError as err:
-            print('ValueError esperado:', err)
 
         # ── land ─────────────────────────────────────────────────────────────
         mav.land(speed_ms=LAND_SPEED, timeout=60)

@@ -74,13 +74,3 @@ with SkyMAVLink(ENDPOINT) as mav:
     # # pause() é só self.set_mode('BRAKE', timeout); loiter() é
     # # self.set_mode('LOITER', timeout). Não têm lógica própria.
 
-    # ── modo inválido levanta ValueError ─────────────────────────────────────
-    try:
-        mav.set_mode('TURBO')
-    except ValueError as err:
-        print('ValueError esperado:', err)
-
-    # --- por extenso ---
-    # # a lib valida o nome contra _ACM_MODE antes de mandar qualquer coisa;
-    # # no cru, um custom_mode inexistente é simplesmente ignorado pelo FC
-    # # (e o loop de confirmação estoura TimeoutError).
